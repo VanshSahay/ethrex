@@ -75,7 +75,18 @@ pub const BUILDER_EXIT_CONTRACT_ADDRESS: SystemContract = SystemContract {
     active_since_fork: Amsterdam,
 };
 
-pub const SYSTEM_CONTRACTS: [SystemContract; 7] = [
+// EIP-8304 Trustless Log Index Index Contract — TBD
+// (0x0000000000000000000000000000000000008304).
+pub const INDEX_CONTRACT_ADDRESS: SystemContract = SystemContract {
+    address: H160([
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00,
+    ]),
+    name: "INDEX_CONTRACT_ADDRESS",
+    active_since_fork: Hegota,
+};
+
+pub const SYSTEM_CONTRACTS: [SystemContract; 8] = [
     BEACON_ROOTS_ADDRESS,
     HISTORY_STORAGE_ADDRESS,
     DEPOSIT_CONTRACT_ADDRESS,
@@ -83,6 +94,7 @@ pub const SYSTEM_CONTRACTS: [SystemContract; 7] = [
     CONSOLIDATION_REQUEST_PREDEPLOY_ADDRESS,
     BUILDER_DEPOSIT_CONTRACT_ADDRESS,
     BUILDER_EXIT_CONTRACT_ADDRESS,
+    INDEX_CONTRACT_ADDRESS,
 ];
 
 pub fn system_contracts_for_fork(fork: Fork) -> impl Iterator<Item = SystemContract> {
